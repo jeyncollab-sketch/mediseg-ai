@@ -96,7 +96,8 @@ export function useScanStatus(id: string, enabled: boolean) {
       return data;
     },
     enabled: enabled && !!id,
-    refetchInterval: (data) => {
+    refetchInterval: (query) => {
+      const data = query.state.data;
       if (!data || data.status === "COMPLETED" || data.status === "FAILED") return false;
       return 2000;
     },
