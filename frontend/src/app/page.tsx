@@ -44,7 +44,7 @@ function ScanAnimation() {
   const [regions, setRegions] = useState<{ x: number; y: number; color: string; label: string }[]>([]);
 
   useEffect(() => {
-    const demoRegions = [
+    const demoRegions: { x: number; y: number; color: string; label: string }[] = [
       { x: 40, y: 35, color: "#FF4444", label: "Tumor" },
       { x: 65, y: 55, color: "#FF8800", label: "Lesion" },
       { x: 30, y: 60, color: "#44BB44", label: "Organ" },
@@ -52,7 +52,8 @@ function ScanAnimation() {
     let i = 0;
     const timer = setInterval(() => {
       if (i < demoRegions.length) {
-        setRegions((prev) => [...prev, demoRegions[i]]);
+        const region = demoRegions[i];
+        if (region) setRegions((prev) => [...prev, region]);
         i++;
       } else {
         setRegions([]);
